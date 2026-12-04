@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ψ H M · Event Check-In</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a1628;--card:#0f1f45;--card2:#1a3263;--line:#1c2f62;--ink:#fdf3d6;--txt:#f4f1e8;--mute:#a9b0c4;--cream:#fdf3d6;--navy:#0a1628;--ok:#6fd6a0;--okbg:#17372a;--warn:#f0c060;--warnbg:#3a2c14;--bad:#ff8a80;--ring:#233a78;
+color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.4 Outfit,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:720px;margin:0 auto;padding:16px 14px 130px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.logo{width:48px;height:48px;border-radius:14px;background:var(--cream);color:var(--navy);display:grid;place-items:center;font:700 16px Outfit,sans-serif;flex:none}
+.top h1{margin:0;font-size:24px;font-weight:700;line-height:1.1}
+.top p{margin:2px 0 0;color:var(--mute);font-size:15px}
+.chip{margin-left:auto;background:var(--card2);color:var(--txt);border-radius:99px;padding:8px 16px;font-weight:600;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;margin-bottom:14px}
+.card h2{margin:0;font-size:22px;font-weight:700}
+.sub{color:var(--mute);margin:4px 0 0;font-size:16px}
+label{display:block;font-weight:600;font-size:14px;margin:16px 0 6px;color:var(--mute)}
+select,input[type=text]{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--txt);font:inherit}
+::placeholder{color:#6c7592}
+.btn{display:block;width:100%;padding:14px;border:0;border-radius:99px;background:var(--cream);color:var(--navy);font:700 16px Outfit,sans-serif;cursor:pointer;margin-top:16px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.sec{background:transparent;color:var(--txt);border:2px solid var(--cream);margin-top:10px}
+.row{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:var(--bg);margin-top:12px;font-size:15px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--mute);flex:none}
+.dot.ok{background:var(--ok)}.dot.bad{background:var(--bad)}
+#preview{width:100%;border-radius:16px;margin-top:12px;display:none}
+.msg{margin-top:14px;padding:12px 14px;border-radius:14px;font-size:14px;display:none}
+.msg.ok{display:block;background:var(--okbg);color:var(--ok)}.msg.err{display:block;background:var(--warnbg);color:var(--warn)}
+.note{color:var(--mute);font-size:14px;margin:8px 4px}
+.pill{display:inline-block;padding:6px 14px;border-radius:99px;font-size:14px;font-weight:600;white-space:nowrap}
+.pill.ok{background:var(--okbg);color:var(--ok)}.pill.no{background:var(--warnbg);color:var(--warn)}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.rings{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px}
+.ring{width:76px;text-align:center;font-weight:600;font-size:14px}
+.ring svg{width:76px;height:76px;display:block;margin:0 auto 6px}
+.ring text{fill:var(--txt);font:700 17px Outfit,sans-serif;text-anchor:middle}
+.ring tspan{fill:var(--mute);font-size:11px;font-weight:500}
+.ev{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ev b{font-size:18px}.ev small{display:block;color:var(--mute);font-size:15px;margin-top:2px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:22px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
+th,td{padding:12px 10px;text-align:center;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--card);font-weight:600}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--mute)}
+td.met{color:var(--ok);font-weight:700}td.short{color:var(--warn);font-weight:700}
+.fcard img{width:100%;max-height:420px;object-fit:contain;background:#000;border-radius:16px;margin:12px 0 8px;display:block}
+.fcard small{color:var(--mute);display:block;font-size:14px}
+.fcard a{color:var(--cream)}
+.fcard button{margin-top:10px;padding:8px 16px;background:transparent;border:2px solid var(--bad);color:var(--bad);border-radius:99px;font:600 14px Outfit,sans-serif;cursor:pointer}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;gap:4px;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:28px;z-index:9;width:min(94vw,440px)}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 4px;border:0;background:transparent;color:var(--mute);border-radius:20px;font:600 12px Outfit,sans-serif;cursor:pointer}
+nav button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{background:var(--card2);color:var(--txt)}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><div class="logo">PHM</div><div><h1 id="hi">Hi there</h1><p>PHM brotherhood</p></div></div>
+<section id="checkin">
+ <div class="card">
+  <h2>Check in</h2><p class="sub">Photo + location = 2 points (1 event)</p>
+  <label for="who">Your name</label><input type="text" id="who" list="names" placeholder="Start typing your name…" autocomplete="off" autocapitalize="words"><datalist id="names"></datalist><div class="note" id="whoh"></div>
+  <label for="cat">Point category</label>
+  <select id="cat"><option value="0">Professional</option><option value="1">Social</option><option value="2">Community</option><option value="3">Interest Group</option></select>
+  <label for="ev">Event name</label><input type="text" id="ev" placeholder="e.g. Resume Workshop" maxlength="80">
+  <div class="row"><span class="dot" id="gd"></span><span id="gt">Location not captured yet</span></div>
+  <button class="btn sec" id="gbtn" type="button">📍 Turn on location</button>
+  <input type="file" id="photo" accept="image/*" capture="environment" hidden>
+  <button class="btn sec" id="pbtn" type="button">📷 Take photo</button>
+  <img id="preview" alt="Preview with timestamp">
+  <button class="btn" id="submit" type="button" disabled>Submit proof of attendance</button>
+  <div class="msg" id="msg"></div>
+ </div>
+ <p class="note">Your photo is stamped with the exact time and GPS coordinates automatically.</p>
+</section>
+<section id="points" hidden><div id="pts"></div></section>
+<section id="tracker" hidden>
+ <p class="note">Point requirements due November 20. Cells show points / required.</p>
+ <div class="scroll"><table><thead><tr><th>Name</th><th>Professional<br>6 req</th><th>Social<br>2 req</th><th>Community<br>2 req</th><th>Interest Grp<br>2 req</th><th>Status</th></tr></thead><tbody id="tb"></tbody></table></div>
+</section>
+<section id="feed" hidden><div id="fd"></div></section>
+</main>
+<nav>
+ <button data-t="checkin" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Home</button>
+ <button data-t="points"><svg viewBox="0 0 24 24"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.3l1.1-6.2L3 9.7l6.2-.9z"/></svg>Points</button>
+ <button data-t="tracker"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.5a3.5 3.5 0 010 7M18 14.3c2 .8 3.5 2.6 3.5 5.7"/></svg>Tracker</button>
+ <button data-t="feed"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>Feed</button>
+</nav>
+<script>
+const REQ=[6,2,2,2], CATS=["Professional","Social","Community","Interest Group"];
+const ROSTER=[["Riya Ramesh",6,2,2,4],["Elyse Tregoning",8,2,2,4],["Neha Kovuri",6,2,2,2],["Veeresh Patil",10,2,2,4],["Krishi Kandury",8,2,2,4],["Meher Chemban",6,2,2,4],["Felix Pilny",6,2,2,2],["Sudarsh Manderwad",8,2,2,2],["Bianca Flores",6,2,2,4],["Asher Chan",6,4,0,0],["Isaac Szechenyi",6,2,2,2],["Charul Patel",6,2,4,2],["Adrianna Hammons",6,4,0,4],["Ansh Pathapati",6,2,2,2],["Ben Jass",6,2,2,4],["Ben Lozzano",6,2,2,4],["Andrew Zhou",6,2,2,2],["Logan Wright",8,6,4,2],["Jacob Birger",6,2,4,2],["Yashna Aditani",6,2,0,2],["Inaaya Chowdhury",6,2,2,2],["Chisato Numata",6,2,2,2],["Navya Ramchander",6,2,2,2],["Prajna Kurella",6,2,2,4],["Meghna Rai",6,2,2,2],["Angelina Diaz",8,2,2,4]];
+const $=id=>document.getElementById(id);
+let db=null,canEdit=false,rows=[],geo=null,photoData=null,photoAt=null;
+
+const TABS=["checkin","points","tracker","feed"];
+function go(t){
+ document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x.dataset.t===t));
+ TABS.forEach(s=>$(s).hidden=s!==t);
+ history.replaceState(null,"","#"+t);window.scrollTo(0,0);
+}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>go(b.dataset.t));
+const h=location.hash.slice(1);if(TABS.includes(h)&&h!=="checkin")go(h);
+
+$("names").innerHTML=ROSTER.map(r=>`<option value="${r[0]}">`).join("");
+const norm=s=>s.trim().replace(/\s+/g," ").toLowerCase();
+function whoIdx(){const n=norm($("who").value);return ROSTER.findIndex(r=>norm(r[0])===n)}
+try{const s=localStorage.getItem("phm_who");if(s)$("who").value=s}catch(e){}
+$("who").oninput=()=>{const i=whoIdx();$("whoh").textContent=$("who").value.trim()&&i<0?"Name not on the roster — check spelling":i>=0?"✓ "+ROSTER[i][0]:"";if(i>=0)try{localStorage.setItem("phm_who",ROSTER[i][0])}catch(e){}check();render()};
+$("ev").oninput=check;
+
+function check(){$("submit").disabled=!(whoIdx()>=0&&$("ev").value.trim()&&geo&&photoData&&db)}
+function say(t,c){const m=$("msg");m.textContent=t;m.className="msg "+c}
+
+$("gbtn").onclick=()=>{
+ if(!navigator.geolocation){$("gt").textContent="Geolocation not supported on this device";return}
+ $("gt").textContent="Getting location…";
+ navigator.geolocation.getCurrentPosition(p=>{
+  geo={lat:p.coords.latitude,lng:p.coords.longitude,acc:Math.round(p.coords.accuracy)};
+  $("gd").className="dot ok";$("gt").textContent=`Location locked (±${geo.acc} m)`;check();
+ },e=>{geo=null;$("gd").className="dot bad";$("gt").textContent="Location denied — allow it in your browser settings and retry";check()},{enableHighAccuracy:true,timeout:15000,maximumAge:0});
+};
+
+$("pbtn").onclick=()=>$("photo").click();
+$("photo").onchange=e=>{
+ const f=e.target.files[0];if(!f)return;
+ const img=new Image();img.onload=()=>{
+  const W=640,s=Math.min(1,W/img.width),c=document.createElement("canvas");
+  c.width=img.width*s;c.height=img.height*s;
+  const x=c.getContext("2d");x.drawImage(img,0,0,c.width,c.height);
+  photoAt=new Date();
+  const who=whoIdx()>=0?ROSTER[whoIdx()][0]:"";
+  const t=[photoAt.toLocaleString(),geo?`${geo.lat.toFixed(5)}, ${geo.lng.toFixed(5)}`:"no GPS",who].filter(Boolean);
+  x.fillStyle="rgba(0,0,0,.6)";x.fillRect(0,c.height-22*t.length-8,c.width,22*t.length+8);
+  x.fillStyle="#fff";x.font="15px sans-serif";t.forEach((l,i)=>x.fillText(l,8,c.height-22*(t.length-i)+12));
+  photoData=c.toDataURL("image/jpeg",.6);
+  $("preview").src=photoData;$("preview").style.display="block";check();
+ };img.src=URL.createObjectURL(f);
+};
+
+$("submit").onclick=async()=>{
+ const i=whoIdx(),now=new Date();if(i<0){say("Type your name exactly as on the roster.","err");return}
+ $("submit").disabled=true;
+ try{
+  const id="c"+now.getTime().toString(36)+Math.random().toString(36).slice(2,6);
+  await db.collection("checkins").doc(id).set({member:ROSTER[i][0],cat:+$("cat").value,event:$("ev").value.trim(),ts:now.toISOString(),photoTs:photoAt.toISOString(),lat:geo.lat,lng:geo.lng,acc:geo.acc,photo:photoData});
+  say("Checked in! +2 points added to the tracker.","ok");
+  $("ev").value="";photoData=null;$("preview").style.display="none";$("photo").value="";
+ }catch(e){say("Could not submit: "+(e.message||e.code||"try again"),"err")}
+ check();
+};
+
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function ring(v,q,l){const C=2*Math.PI*26,f=Math.min(1,v/q)*C;
+ return `<div class="ring"><svg viewBox="0 0 70 70"><circle cx="35" cy="35" r="26" fill="none" stroke="var(--ring)" stroke-width="7"/><circle cx="35" cy="35" r="26" fill="none" stroke="var(--ok)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${f} ${C}" transform="rotate(-90 35 35)"/><text x="35" y="41">${v}<tspan>/${q}</tspan></text></svg>${esc(l)}</div>`}
+
+function render(){
+ const add={};rows.forEach(r=>{(add[r.member]=add[r.member]||[0,0,0,0])[r.cat]+=2});
+ const wi=whoIdx();
+ $("hi").textContent=wi>=0?"Hi, "+ROSTER[wi][0].split(" ")[0]:"Hi there";
+ if(wi<0){$("pts").innerHTML='<div class="card"><h2>Your progress</h2><p class="sub">Pick your name on the Home tab to see your points.</p></div>'}
+ else{
+  const r=ROSTER[wi],a=add[r[0]]||[0,0,0,0],p=[1,2,3,4].map(k=>r[k]+a[k-1]),done=p.every((v,k)=>v>=REQ[k]);
+  const mine=rows.filter(x=>x.member===r[0]).sort((a,b)=>b.ts.localeCompare(a.ts));
+  $("pts").innerHTML=`<div class="card"><div class="head"><div><h2>Your progress</h2><p class="sub">point requirements</p></div><span class="pill ${done?"ok":"no"}">${done?"Complete":"In progress"}</span></div><div class="rings">${p.map((v,k)=>ring(v,REQ[k],CATS[k])).join("")}</div><p class="sub" style="margin-top:14px">${p.reduce((s,v)=>s+v,0)} total points</p></div>`+mine.map(x=>`<div class="card ev"><div><b>${esc(x.event)}</b><small>${esc(new Date(x.ts).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}))} · ${esc(CATS[x.cat])}</small></div><span class="pill ok">+2 pts</span></div>`).join("");
+ }
+ $("tb").innerHTML=ROSTER.map(r=>{
+  const a=add[r[0]]||[0,0,0,0],p=[1,2,3,4].map(k=>r[k]+a[k-1]);
+  const done=p.every((v,k)=>v>=REQ[k]);
+  return `<tr><td>${esc(r[0])}</td>${p.map((v,k)=>`<td class="${v>=REQ[k]?"met":"short"}">${v}/${REQ[k]}</td>`).join("")}<td><span class="pill ${done?"ok":"no"}">${done?"Complete":"In progress"}</span></td></tr>`}).join("");
+ const sorted=[...rows].sort((a,b)=>b.ts.localeCompare(a.ts));
+ $("fd").innerHTML=sorted.length?sorted.map(r=>`<div class="card fcard"><div class="ev"><div><b>${esc(r.member)}</b><small>${esc(r.event)} · ${esc(CATS[r.cat])}</small></div><span class="pill ok">+2 pts</span></div><img src="${esc(r.photo)}" alt=""><small>${esc(new Date(r.ts).toLocaleString())}</small><small>📍 ${(+r.lat).toFixed(4)}, ${(+r.lng).toFixed(4)} (±${+r.acc} m) · <a href="https://www.google.com/maps?q=${+r.lat},${+r.lng}" target="_blank" rel="noopener">map</a></small>${canEdit?`<button data-d="${esc(r.id)}">Remove</button>`:""}</div>`).join(""):'<div class="card"><p class="sub">No check-ins yet.</p></div>';
+ $("fd").querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{if(b.dataset.s)db.collection("checkins").doc(b.dataset.d).delete();else{b.dataset.s=1;b.textContent="Tap again to remove"}});
+}
+setTimeout(()=>$("who").oninput(),0);
+render();
+
+function demoDB(){
+ let store={};try{store=JSON.parse(localStorage.getItem("phm_demo")||"{}")}catch(e){}
+ const subs=[];
+ const save=()=>{try{localStorage.setItem("phm_demo",JSON.stringify(store))}catch(e){throw new Error("browser storage is full or blocked")}};
+ const emit=()=>subs.forEach(f=>f());
+ return{collection:()=>({
+  doc:id=>({
+   set:async d=>{store[id]=d;try{save()}catch(e){delete store[id];throw e}emit()},
+   delete:async()=>{delete store[id];save();emit()}
+  }),
+  onSnapshot:ok=>{const f=()=>ok({docs:Object.keys(store).map(id=>({id,data:()=>store[id]}))});subs.push(f);f()}
+ })}
+}
+(async()=>{
+ let live=false;
+ try{
+  if(typeof claude!=="undefined"){
+   const u=await claude.use("user");canEdit=u?(await u.canEdit()):false;
+   db=await claude.use("db");live=!!db;
+  }
+ }catch(e){}
+ if(!live){
+  db=demoDB();canEdit=true;
+  document.querySelector(".top").insertAdjacentHTML("afterend",'<p class="note">Demo mode: check-ins are saved only in this browser.</p>');
+ }
+ db.collection("checkins").onSnapshot(s=>{rows=s.docs.map(d=>({id:d.id,...d.data()}));render();check()},e=>say("Data error: "+e.message,"err"));
+ render();check();
+})();
+</script>
+</body>
+</html>
